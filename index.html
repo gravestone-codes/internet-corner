@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#160810">
+<title>For My Love ♡</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%97%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Dancing+Script:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="preload" as="image" href="photos/studio.jpg">
+</head>
+<body>
+
+<canvas id="ambient" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">♥</span>
+    <span class="brand-text">for you</span>
+  </div>
+  <button class="music" id="musicBtn" type="button" aria-pressed="false">
+    <span class="music-icon" aria-hidden="true">♪</span>
+    <span class="music-label">music off</span>
+  </button>
+</header>
+
+<main>
+  <section class="scene is-active" id="cover" aria-label="A letter for you">
+    <div class="scene-inner cover-inner">
+      <p class="eyebrow reveal" style="--d:.1s">a tiny corner of the internet</p>
+      <h1 class="cover-title reveal" style="--d:.22s">
+        <span class="for-word">for</span>
+        <span class="name" id="coverName">My Love</span>
+      </h1>
+      <p class="cover-sub reveal" style="--d:.38s">Made with questionable coding skills and an unreasonable amount of love.</p>
+      <button class="envelope-btn reveal" id="openBtn" type="button" aria-label="Open your letter" style="--d:.55s">
+        <span class="envelope" aria-hidden="true">
+          <span class="env-back"></span>
+          <span class="env-letter"><span class="mini-heart">♥</span></span>
+          <span class="env-front"></span>
+          <span class="env-flap"></span>
+          <span class="wax"><span>♥</span></span>
+        </span>
+        <span class="tap-hint">tap to open</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="scene" id="ready" aria-label="Before we begin">
+    <div class="scene-inner">
+      <p class="kicker">okay, real talk</p>
+      <h2 class="display">Before I show you…</h2>
+      <p class="lede">Be honest. Are you ready for something extremely cheesy?</p>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="readyYes" type="button">Yes, obviously <span aria-hidden="true">♥</span></button>
+        <button class="btn btn-ghost dodge" id="readyNo" type="button">No</button>
+      </div>
+      <p class="micro" id="readyMicro">(the “no” button has been emotionally compromised)</p>
+    </div>
+  </section>
+
+  <section class="scene" id="loading" aria-label="Loading">
+    <div class="scene-inner loading-inner">
+      <p class="kicker">please hold</p>
+      <h2 class="display small">Loading something embarrassing…</h2>
+      <div class="loader-heart" aria-hidden="true">♥</div>
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Loading love">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-meta">
+        <span id="loadStatus">Warming up my heart…</span>
+        <span id="loadPct">0%</span>
+      </div>
+      <p class="micro">(tap anywhere to skip. I won’t be offended.)</p>
+    </div>
+  </section>
+
+  <section class="scene" id="letter" aria-label="A letter for you">
+    <div class="scene-inner letter-inner">
+      <article class="letter-card">
+        <div class="tape" aria-hidden="true"></div>
+        <p class="letter-date" id="letterDate"></p>
+        <h2 class="letter-greeting"><span id="typed"></span><span class="caret" id="letterCaret" aria-hidden="true"></span></h2>
+        <div class="letter-body" id="letterBody"></div>
+        <p class="signature" id="letterSign"></p>
+        <button class="btn btn-primary letter-next" id="letterNext" type="button">there’s more ♡</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="scene" id="memories" aria-label="Some of my favorite memories">
+    <div class="scene-inner memories-inner">
+      <p class="kicker">exhibit a</p>
+      <h2 class="display">Some of my favorite frames</h2>
+      <p class="lede">A few stills I keep coming back to. My camera roll is basically a shrine.</p>
+      <div class="memory-wall" id="memoryWall"></div>
+      <button class="btn btn-primary" id="memoriesNext" type="button">and here’s why ♡</button>
+    </div>
+  </section>
+
+  <section class="scene" id="reasons" aria-label="Reasons I love you">
+    <div class="scene-inner reasons-inner">
+      <p class="kicker">in case you ever forget</p>
+      <h2 class="display">A few of the many reasons</h2>
+      <div class="carousel">
+        <div class="cards-viewport" id="cardsViewport">
+          <div class="cards-track" id="cardsTrack"></div>
+        </div>
+        <div class="carousel-controls">
+          <button class="round-btn" id="prevReason" type="button" aria-label="Previous reason">←</button>
+          <div class="dots" id="reasonDots"></div>
+          <button class="round-btn" id="nextReason" type="button" aria-label="Next reason">→</button>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="reasonsNext" type="button">okay, one last thing →</button>
+    </div>
+  </section>
+
+  <section class="scene" id="final" aria-label="One last question">
+    <div class="scene-inner">
+      <p class="kicker">so…</p>
+      <h2 class="display">One last question.</h2>
+      <p class="lede big" id="finalQ"></p>
+      <div class="btn-row">
+        <button class="btn btn-primary btn-big" id="finalYes" type="button">Yes, forever <span aria-hidden="true">♥</span></button>
+        <button class="btn btn-ghost dodge" id="finalNo" type="button">No</button>
+      </div>
+      <p class="micro" id="finalMicro">choose wisely. (there is only one right answer)</p>
+    </div>
+  </section>
+
+  <section class="scene" id="forever" aria-label="She said yes">
+    <div class="scene-inner forever-inner">
+      <article class="forever-card">
+        <div class="stamp">official ♥ forever</div>
+        <h2 class="forever-title">She said yes.</h2>
+        <p class="forever-note">I knew it. (I was 99.9% sure. The 0.1% nearly killed me.)</p>
+        <div class="forever-strip" id="foreverStrip"></div>
+        <p class="tickets-label">this is good for</p>
+        <div class="tickets" id="tickets"></div>
+        <p class="signature forever-signature" id="foreverSign"></p>
+        <p class="forever-date" id="foreverDate"></p>
+        <div class="forever-actions">
+          <button class="btn btn-ink" id="readAgain" type="button">read the letter again</button>
+          <button class="btn btn-ink-ghost" id="replay" type="button">start over</button>
+        </div>
+        <p class="fine-print">p.s. screenshot this. it’s legally binding.</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<nav class="scene-dots" id="sceneDots" aria-hidden="true"></nav>
+<canvas id="celebrate" aria-hidden="true"></canvas>
+
+<noscript><p class="noscript">This little love letter needs JavaScript to open. ♡</p></noscript>
+
+<script src="script.js"></script>
+</body>
+</html>
