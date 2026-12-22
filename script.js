@@ -10,6 +10,8 @@ const CONFIG = {
     "You have this way of turning ordinary days into my favorite memories. The late-night talks, the songs you send me at 1 a.m., the way you laugh at your own jokes before you even finish them. I notice all of it. I keep all of it.",
     "You make me softer and braver at the same time. You call me out when I need it, you cheer for the smallest wins, and somehow you always know when something is wrong before I say a word.",
     "If I had to choose again, in a hundred different lifetimes, on a hundred different ordinary Tuesdays, I’d still choose you. And I’d still be the one who falls first.",
+    "I know I don’t always get it right. Sometimes I go quiet when I should talk, or make a joke when I should just hold your hand. But please never mistake that for loving you less. I’m still learning how to love you as well as you deserve, and it’s my favorite thing I’ve ever had to learn.",
+    "And on the days you’re tired, or doubting yourself, or convinced you’re too much, come back and read this part again: you are not too much. You never were. I’m so proud of you, and I’m on your side, even when you’re wrong about where we should eat.",
     "Thank you for being my favorite person, my safest place, and my favorite kind of chaos. I don’t need perfect. I just need you.",
     "I love you. Loudly, quietly, and every way in between."
   ],
@@ -39,14 +41,54 @@ const CONFIG = {
       text: "Soft in a world that isn’t. Brave when it doesn’t have to be. It’s my favorite thing about you."
     },
     {
+      title: "Your name on my phone",
+      text: "One notification from you and I’m smiling at a screen like a fool. People have noticed. I’ve stopped denying it."
+    },
+    {
+      title: "How you feel like home",
+      text: "It was never about the place. Anywhere gets easier to breathe in the second you’re next to me."
+    },
+    {
+      title: "You, winning arguments",
+      text: "You’re right most of the time. I’m putting it in writing once, so enjoy it. This card will be denied in court."
+    },
+    {
+      title: "Who I am with you",
+      text: "You never asked me to be someone else. You just made me want to be better, and then stayed while I tried."
+    },
+    {
       title: "and 3,741 more",
       text: "I ran out of space, not reasons."
+    }
+  ],
+  notes: [
+    {
+      label: "you miss me",
+      text: "Close your eyes for a second. I’m probably thinking about you too, and pretending to be busy while I do it. Call me. Don’t check the time first. There is no hour when I’d rather not hear your voice."
+    },
+    {
+      label: "you had a bad day",
+      text: "Put everything down for a minute. You don’t have to be strong here, and you don’t have to explain it well. Tell me all of it, or tell me nothing and let me sit with you. Today was heavy. You don’t have to carry it alone."
+    },
+    {
+      label: "you’re mad at me",
+      text: "Okay. You might be right. (You’re probably right.) I would rather have a hard conversation with you than an easy one with anyone else. Tell me what hurt, and I’ll listen before I defend myself. I’m not going anywhere."
+    },
+    {
+      label: "you can’t sleep",
+      text: "Breathe in slowly. Now let it out. Whatever your mind is replaying can wait until morning. Imagine my arm around you and my terrible attempt at a lullaby. You are safe, you are loved, and you are still stealing the blanket."
+    },
+    {
+      label: "you need a smile",
+      text: "Official report: Fabiola is still the prettiest person in every room, including rooms she has not entered yet. Side effects of looking at her include forgetting my own sentence halfway through and… sorry, what was I saying?"
     }
   ],
   coupons: [
     "one forehead kiss",
     "one uninterrupted rant",
     "one lazy Sunday together",
+    "one “you were right,” no sighing",
+    "one 2 a.m. talk, phone face down",
     "infinite hugs, no expiry"
   ],
   memories: [
@@ -104,7 +146,7 @@ const CONFIG = {
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const sceneIds = ["cover", "ready", "loading", "letter", "memories", "reasons", "final", "forever"];
+const sceneIds = ["cover", "ready", "loading", "letter", "memories", "reasons", "notes", "final", "forever"];
 let activeScene = "cover";
 
 const escapeHtml = (value) =>
@@ -220,6 +262,49 @@ CONFIG.reasons.forEach((reason, index) => {
   reasonDots.appendChild(dot);
   reasonDotsList.push(dot);
 });
+
+const notePicks = $("#notePicks");
+const noteStage = $("#noteStage");
+const noteButtons = CONFIG.notes.map((note, index) => {
+  const button = document.createElement("button");
+  button.className = "note-pick";
+  button.type = "button";
+  button.setAttribute("aria-pressed", "false");
+  const seal = document.createElement("span");
+  seal.className = "note-seal";
+  seal.setAttribute("aria-hidden", "true");
+  seal.textContent = "♥";
+  const label = document.createElement("span");
+  label.textContent = note.label;
+  button.append(seal, label);
+  button.addEventListener("click", () => openNote(index));
+  notePicks.appendChild(button);
+  return button;
+});
+
+function openNote(index) {
+  const note = CONFIG.notes[index];
+  noteButtons.forEach((button, buttonIndex) => {
+    button.setAttribute("aria-pressed", String(buttonIndex === index));
+  });
+  noteButtons[index].classList.add("is-read");
+
+  const paper = document.createElement("article");
+  paper.className = "note-paper";
+  const title = document.createElement("h3");
+  title.className = "note-title";
+  title.textContent = `Open when ${note.label}`;
+  const text = document.createElement("p");
+  text.className = "note-text";
+  text.textContent = note.text;
+  const sign = document.createElement("p");
+  sign.className = "note-sign";
+  sign.textContent = `${CONFIG.from} ♥`;
+  paper.append(title, text, sign);
+  noteStage.replaceChildren(paper);
+  noteStage.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+  chime([783.99, 1046.5]);
+}
 
 const sceneDotsWrap = $("#sceneDots");
 const sceneDots = sceneIds.map(() => {
@@ -450,7 +535,8 @@ cardsViewport.addEventListener("pointercancel", () => {
   swipeStart = null;
 });
 
-$("#reasonsNext").addEventListener("click", () => showScene("final"));
+$("#reasonsNext").addEventListener("click", () => showScene("notes"));
+$("#notesNext").addEventListener("click", () => showScene("final"));
 
 $("#finalYes").addEventListener("click", () => showScene("forever"));
 $("#readAgain").addEventListener("click", () => showScene("letter"));
